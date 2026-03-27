@@ -877,6 +877,33 @@ pub const RenderState = struct {
 
         return result;
     }
+
+    /// Returns all cells in the viewport that have an OSC 8 hyperlink,
+    /// regardless of which specific hyperlink they belong to. Used for
+    /// the "always" highlight mode where all hyperlinks are underlined.
+    pub fn allHyperlinkCells(
+        self: *const RenderState,
+        alloc: Allocator,
+    ) Allocator.Error!CellSet {
+        var result: CellSet = .empty;
+        errdefer result.deinit(alloc);
+
+        const row_slice = self.row_data.slice();
+        const row_cells = row_slice.items(.cells);
+
+        for (0.., row_cells) |y, cells| {
+            for (0.., cells.items(.raw)) |x, cell| {
+                if (cell.hyperlink) {
+                    try result.put(alloc, .{
+                        .y = @intCast(y),
+                        .x = @intCast(x),
+                    }, {});
+                }
+            }
+        }
+
+        return result;
+    }
 };
 
 test "styled" {

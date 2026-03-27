@@ -1434,6 +1434,19 @@ link: RepeatableLink = .{},
 /// Available since: 1.2.0
 @"link-previews": LinkPreviews = .true,
 
+/// Controls when OSC 8 hyperlinks are highlighted and clickable.
+///
+/// When set to `hover-mods` (the default), hyperlinks are only highlighted
+/// and clickable when hovering with the modifier key held (control on Linux,
+/// command on macOS). This matches the traditional terminal behavior.
+///
+/// When set to `hover`, hyperlinks are highlighted and clickable when the
+/// mouse hovers over them, without requiring any modifier keys.
+///
+/// When set to `always`, all OSC 8 hyperlinks are always underlined and
+/// clickable without modifier keys.
+@"osc8-highlight": OSC8Highlight = .@"hover-mods",
+
 /// Whether to start the window in a maximized state. This setting applies
 /// to new windows and does not apply to tabs, splits, etc. However, this setting
 /// will apply to all new windows, not just the first one.
@@ -5261,6 +5274,18 @@ pub const LinkPreviews = enum {
     false,
     true,
     osc8,
+};
+
+pub const OSC8Highlight = enum {
+    /// Highlight and allow clicking only when hovering with Ctrl/Super held.
+    @"hover-mods",
+
+    /// Highlight and allow clicking on hover without modifier keys.
+    hover,
+
+    /// Always show underline on all OSC 8 hyperlinks. Clickable without
+    /// modifier keys.
+    always,
 };
 
 /// See working-directory
